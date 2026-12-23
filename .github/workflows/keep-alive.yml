@@ -1,0 +1,21 @@
+name: Render Health Ping
+
+on:
+  schedule:
+    - cron: '*/14 7-23 * * *'
+      timezone: 'Asia/Kolkata' # Runs every 14 mins from 7:00 AM to 11:59 PM IST
+  workflow_dispatch: # Lets you test the ping manually from the Actions tab
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3 # Hard cap so a hung runner never burns extra minutes
+    steps:
+      - name: Ping Render health endpoint (90s timeout)
+        run: |
+          curl --fail-with-body \
+               --connect-timeout 30 \
+               --max-time 90 \
+               --retry 1 \
+               --retry-delay 5 \
+               https://confetti-ec42.onrender.com/health
