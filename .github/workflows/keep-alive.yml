@@ -2,7 +2,7 @@ name: Render Health Ping
 
 on:
   schedule:
-    - cron: '2-59/14 * * * *'
+    - cron: '2-59/14 7-23 * * *'
       timezone: 'Asia/Kolkata' # Runs every 14 mins from 7:00 AM to 11:59 PM IST
   workflow_dispatch: # Lets you test the ping manually from the Actions tab
 
